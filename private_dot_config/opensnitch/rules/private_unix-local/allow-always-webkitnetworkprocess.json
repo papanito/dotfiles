@@ -7,6 +7,6 @@
     "operator": {
         "type": "regexp",
         "operand": "process.path",
-        "data": "/nix/store/.*/WebKitNetworkProcess"
+        "data": "/nix/store/.*/webkitnetworkprocess"
     }
 }
