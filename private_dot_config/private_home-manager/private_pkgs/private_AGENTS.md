@@ -8,6 +8,7 @@ Nix expressions for packages absent from nixpkgs or lagging badly. Each file def
 
 - `keyguard.nix` — `keyguard-latest`: official prebuilt Keyguard Linux release, patched in the install phase.
 - `rwx.nix` — vncsmnl/rwx TUI via `buildRustPackage`.
+- `codeburn.nix` — getagentseal/codeburn CLI (`buildNpmPackage`; the npm tarball supplies the prebuilt `dist/`, including the web dashboard).
 
 The runtime target also holds unmanaged leftovers (`pkgs/gemini-cli.nix`, `modules/development.nix`, `modules/developemnt.nix`). They are not imported; do not delete, adopt, or wire them in.
 

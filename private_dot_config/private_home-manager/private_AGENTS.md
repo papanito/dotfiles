@@ -45,4 +45,4 @@ Standalone Home Manager configuration for user `papanito`, managed as a Nix flak
 
 ## Child DOX Index
 
-- `private_pkgs/` — one `{ pkgs, lib }: <package>` function per file for packages absent from nixpkgs (`keyguard.nix`, `rwx.nix`), imported by `home.nix`. See its AGENTS.md. Other modules are flat files, not durable sub-boundaries.
+- `private_pkgs/` — one `{ pkgs, lib }: <package>` function per file for packages absent from nixpkgs (`keyguard.nix`, `rwx.nix`, `codeburn.nix`), imported by `home.nix`. See its AGENTS.md. Other modules are flat files, not durable sub-boundaries.

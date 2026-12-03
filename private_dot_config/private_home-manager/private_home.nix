@@ -22,6 +22,8 @@ let
 
   rwx = import ./pkgs/rwx.nix { inherit pkgs lib; };
 
+  codeburn = import ./pkgs/codeburn.nix { inherit pkgs lib; };
+
   my-python-packages =
     ps: with ps; [
       pandas
@@ -107,6 +109,7 @@ in
     # AI coding agents from llm-agents.nix live in modules/llm-agents.nix
     ollama
     llmfit
+    codeburn # token/cost dashboard for AI coding sessions — vendored, see let block
     (lib.lowPrio llama-cpp) # C/C++ inference engine for LLaMA and other LLMs (CPU-only). lowPrio: handy also ships libggml-base.so.0
 
     ## Security
