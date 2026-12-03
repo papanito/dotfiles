@@ -240,6 +240,7 @@ in
     guake # Drop-down terminal on F12 (replaces the removed ddterm extension; dconf lives in private_modules/gnome.nix)
     flameshot
     wike # Wikipedia Reader for the GNOME Desktop
+    mousam # Weather app with current, hourly and daily forecasts
     vte # Provides vte.2,91.typelib
     libhandy # Provides Handy-1.typelib
     gjs # JavaScript bindings for GNOME
