@@ -251,7 +251,6 @@ in
     gnomeExtensions.top-bar-organizer
     gnomeExtensions.tray-icons-reloaded # Maintained successor of topiconsfix/topicons-plus, which were removed from nixpkgs GNOME extension set
     #gnomeExtensions.campeek # Removed from nixpkgs extension set: upstream only supports GNOME 48, nixpkgs ships GNOME 49/50/51 (was CamPeek@gamalsherif1.github.io)
-    gnomeExtensions.tophat
     gnomeExtensions.paperwm
     gnomeExtensions.status-area-horizontal-spacing # Reduce the horizontal spacing between icons in the top-right status area
     gnomeExtensions.veil
