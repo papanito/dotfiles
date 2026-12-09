@@ -9,7 +9,6 @@
   home.packages = with pkgs.llm-agents; [
     opencode2 # OpenCode 2 CLI (v2 line; the binary installs as `opencode2`, see opencode-server service)
     antigravity-cli # Agentic development platform, evolving the IDE into the agent-first era
-    rtk # CLI proxy that reduces LLM token consumption by 60-90% on common dev commands
     orca # Orca ADE (orca.dev) — desktop app `orca-ide` + `orca` CLI for parallel coding agents
   ];
 }
