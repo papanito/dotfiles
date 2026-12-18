@@ -1,6 +1,6 @@
 {
  "$schema": "https://opencode.ai/config.json",
- "model": "ollama-cloud/deepseek-v4.1-flash:1017",
+ "model": "ollama-cloud/deepseek-v4.1-flash:1214",
  "disabled_providers": [
   "cloudflare-ai-gateway"
  ],

@@ -111,7 +111,7 @@ tools:
 grep:
   contextAfter: 1
 modelRoles:
-  default: ollama-cloud/deepseek-v4.1-flash
+  default: ollama-cloud/deepseek-v4.1-flash:1214
 retry:
   maxDelayMs: 0
 browser:

@@ -93,8 +93,8 @@ providers:
 
   ollama-cloud:
     models:
-      - id: "ollama-cloud/deepseek-v4.1-flash"
-        name: "Ollama Cloud DeepSeek V4.1 Flash"
+      - id: "ollama-cloud/deepseek-v4.1-flash:1214"
+        name: "Ollama Cloud DeepSeek V4.1 Flash 1214"
         contextWindow: 1000000
         compat:
           supportsDeveloperRole: false
@@ -123,10 +123,10 @@ providers:
 # =======================================================
 # ⚙️ MODEL ROUTING & SUBAGENT ROLES
 # =======================================================
-default_model: "ollama-cloud/deepseek-v4.1-flash"
+default_model: "ollama-cloud/deepseek-v4.1-flash:1214"
 
 fallbackModel:
-  "ollama-cloud/deepseek-v4.1-flash": "google-antigravity/gemini-2.5-flash"
+  "ollama-cloud/deepseek-v4.1-flash:1214": "google-antigravity/gemini-2.5-flash"
   "ollama-cloud/glm-5.2": "google-antigravity/gemini-2.5-flash"
   "ollama-cloud/deepseek-v4-pro": "google-antigravity/gemini-2.5-flash"
 
@@ -139,7 +139,7 @@ fallbackModel:
   "omniroute/free-forever": "omniroute/auto/best-free"
 
 modelRoles:
-  default: "ollama-cloud/deepseek-v4.1-flash"
+  default: "ollama-cloud/deepseek-v4.1-flash:1214"
   smol: "cloudflare-workers-ai/@cf/meta/llama-3.2-3b-instruct"
   slow: "ollama-cloud/deepseek-v4-pro"
   vision: "ollama-cloud/gemini-3-flash-preview"
