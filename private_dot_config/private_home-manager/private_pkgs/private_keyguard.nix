@@ -1,15 +1,15 @@
 # Keyguard — official prebuilt Linux release instead of nixpkgs' lagging source
-# build (nixpkgs was at 2.3.4 while upstream is 3.7.0; a nixpkgs-style bump
-# would require regenerating the Gradle deps.json via mitm proxy — use the
-# official binary until nixpkgs catches up).
+# build (nixpkgs lags upstream 3.15.0; a nixpkgs-style bump would require
+# regenerating the Gradle deps.json via mitm proxy — use the official binary
+# until nixpkgs catches up).
 { pkgs, lib }:
 
 pkgs.stdenv.mkDerivation rec {
   pname = "keyguard";
-  version = "3.7.0";
+  version = "3.15.0";
   src = pkgs.fetchurl {
-    url = "https://github.com/AChep/keyguard-app/releases/download/r20261103/Keyguard-${version}-linux-x86_64.tar.gz";
-    sha256 = "sha256-zzH3cbFnr9yzz+vd63QIsIqjpD/+kI8v7epcN69m/t0=";
+    url = "https://github.com/AChep/keyguard-app/releases/download/r20261217/Keyguard-${version}-linux-x86_64.tar.gz";
+    sha256 = "sha256-HqqZz6j3MfnPxbAzG6WJfID8WTYu81TgZR6W3FLwBbs=";
   };
   nativeBuildInputs = [
     pkgs.autoPatchelfHook

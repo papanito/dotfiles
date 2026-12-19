@@ -4,18 +4,26 @@
 
 pkgs.rustPlatform.buildRustPackage rec {
   pname = "glab-tui";
-  version = "0.9.1";
+  version = "0.10.0";
 
   src = pkgs.fetchFromGitHub {
     owner = "rcieri";
     repo = "glab-tui";
     tag = "v${version}";
-    hash = "sha256-F8uBKQSSOMCWc2zahFbOdLculEJ4g80kLVj9y0JrPOM=";
+    hash = "sha256-9NwXVgQi2gNMac9qxcXg2bt1JXi83Xr6lHBUz5A5f7w=";
   };
 
-  cargoHash = "sha256-Yev+34z2bTSXxspUn+vyEqyz2Yz+XulBrXG6avaI5bM=";
+  cargoHash = "sha256-r8L4i2ZHhaktPHVWE0VWWUNmzXJ2M7fOLwdAYJkKd5w=";
 
-  nativeBuildInputs = [ pkgs.makeWrapper ];
+  nativeBuildInputs = [
+    pkgs.makeWrapper
+    pkgs.git
+  ];
+
+  postPatch = ''
+    chmod +x tests/mocks/*
+    patchShebangs tests/mocks
+  '';
 
   postInstall = ''
     wrapProgram $out/bin/glab-tui \
