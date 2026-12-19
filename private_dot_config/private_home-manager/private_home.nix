@@ -24,6 +24,16 @@ let
 
   codeburn = import ./pkgs/codeburn.nix { inherit pkgs lib; };
 
+  lockpicker = import ./pkgs/lockpicker.nix { inherit pkgs lib; };
+
+  glab-tui = import ./pkgs/glab-tui.nix { inherit pkgs lib; };
+
+  zeit = import ./pkgs/zeit.nix { inherit pkgs lib; };
+
+  lanner = import ./pkgs/lanner.nix { inherit pkgs lib; };
+
+  tokscale = import ./pkgs/tokscale.nix { inherit pkgs lib; };
+
   my-python-packages =
     ps: with ps; [
       pandas
@@ -110,6 +120,7 @@ in
     ollama
     llmfit
     codeburn # token/cost dashboard for AI coding sessions — vendored, see let block
+    tokscale # CLI/TUI token usage and cost tracker for AI coding agents — vendored, see let block
     (lib.lowPrio llama-cpp) # C/C++ inference engine for LLaMA and other LLMs (CPU-only). lowPrio: handy also ships libggml-base.so.0
 
     ## Security
@@ -147,10 +158,12 @@ in
     gh # github cli
     ghgrab # Simple, pretty terminal tool that lets you search and download files from GitHub without leaving your CLI
     glab # gitlab cli
+    glab-tui # TUI for GitLab/GitHub — vendored, see let block
     git-interactive-rebase-tool
     jid # json editor
     jless # json editor
     just # build tool
+    zeit # command-line time tracker — vendored, see let block
     lazygit # Simple terminal UI for git commands
     lazyworktree
     rwx # TUI permissions/ownership manager — vendored build, see let block
@@ -256,6 +269,8 @@ in
     gnomeExtensions.veil
     gnomeExtensions.just-perfection # Tweak Tool to Customize GNOME Shell, Change the Behavior and Disable UI Elements
     gnomeExtensions.display-configuration-switcher # Quickly change the display configuration from the system menu.
+    lockpicker # GNOME front-end for hashcat password recovery — vendored, see let block
+    lanner # GTK4/libadwaita token usage and cost dashboard for AI coding agents — vendored, see let block
     #gnomeExtensions.another-window-session-manager # Close open windows gracefully and save them as a session.
     #gnomeExtensions.sermon # SerMon: an extension for monitoring and managing systemd services, cron jobs, docker and podman containers
     #gnomeExtensions.window-state-manager # Automatically remember and restore window state and positions.
