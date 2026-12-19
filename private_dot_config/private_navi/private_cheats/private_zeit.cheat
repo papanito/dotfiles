@@ -1,0 +1,61 @@
+% zeit, time, tracking
+
+# Show what is currently being tracked
+zeit
+
+# Start tracking a block with a note on a project/task
+zeit start work with note "<note>" on <project>/<task>
+
+# Start tracking a block that started in the past
+zeit start work with note "<note>" on <project>/<task> <start_time>
+
+# Switch current tracking to another project/task
+zeit switch on <project>/<task>
+
+# Resume tracking a previous project/task
+zeit resume on <project>/<task>
+
+# End the current block with a note
+zeit end with note "<note>"
+
+# End the current block at a past time
+zeit end <end_time>
+
+# List tracked blocks for a project/task in a timeframe
+zeit block on <project>/<task> from <start_time> until <end_time>
+
+# List all blocks as JSON
+zeit block -f json
+
+# Edit a block by key (note/start/end)
+zeit block edit <block_key> --note "<note>" --start <start_time> --end <end_time>
+
+# Fix inconsistent blocks (prompts interactively)
+zeit block fix
+
+# List projects (JSON)
+zeit project -f json
+
+# Edit a project display name/color
+zeit project edit <project> --display-name "<name>" --display-color "<color>"
+
+# List tasks for a project (JSON)
+zeit tasks <project> -f json
+
+# Edit a task display name/color
+zeit task edit <project>/<task> --display-name "<name>" --display-color "<color>"
+
+# Show time statistics for a project/task in a timeframe
+zeit stat on <project>/<task> this week
+
+# Export blocks for a project/task in a timeframe as JSON
+zeit export all of <project>/<task> from <start_time> until <end_time>
+
+# Export the entire database as a backup
+zeit export --backup
+
+# Import a v0 or v1 export file
+zeit import -f v1 <file>
+
+# Generate zsh completion
+zeit completion zsh > ~/.local/share/zsh/completions/_zeit
