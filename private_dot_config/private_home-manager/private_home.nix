@@ -124,7 +124,7 @@ in
     (lib.lowPrio llama-cpp) # C/C++ inference engine for LLaMA and other LLMs (CPU-only). lowPrio: handy also ships libggml-base.so.0
 
     ## Security
-    keyguard-latest # Bitwarden alternative — official prebuilt 3.7.0 (nixpkgs keyguard lags behind, see let-block)
+    keyguard-latest # Bitwarden alternative — official prebuilt 3.15.0 (nixpkgs keyguard lags behind, see let-block)
     opensnitch-ui
     betterleaks
     gitleaks # Scan git repos (or files) for secrets
