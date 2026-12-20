@@ -14,13 +14,14 @@ Nix expressions for packages absent from nixpkgs or lagging badly. Each file def
 - `zeit.nix` — mrusme/zeit time tracker (`buildGoModule` with `go_1_27`).
 - `lanner.nix` — Konakonai/lanner GTK4/libadwaita AI usage dashboard (`buildRustPackage` with `rust_1_98`).
 - `tokscale.nix` — junhoyeo/tokscale AI token usage CLI/TUI (`buildRustPackage` with `rust_1_98`).
+- `drydock.nix` — yetidevworks/drydock git-fleet dashboard TUI (`buildRustPackage`; wraps `git` on `PATH`, skips one sandbox-flaky inotify test).
 
 The runtime target also holds unmanaged leftovers (`pkgs/gemini-cli.nix`, `modules/development.nix`, `modules/developemnt.nix`). They are not imported; do not delete, adopt, or wire them in.
 
 ## Local Contracts
 
 - Each file is a `{ pkgs, lib }: <package>` function; `home.nix` imports it as `import ./pkgs/<file>.nix { inherit pkgs lib; }`.
-- Binding names (`keyguard-latest`, `rwx`, `codeburn`, `lockpicker`, `glab-tui`, `zeit`, `lanner`, `tokscale`) are referenced in `home.packages`; keep them stable.
+- Binding names (`keyguard-latest`, `rwx`, `codeburn`, `lockpicker`, `glab-tui`, `zeit`, `lanner`, `tokscale`, `drydock`) are referenced in `home.packages`; keep them stable.
 - Package-specific hashes and notes live in the package file, not in `home.nix`.
 - Bumping: update `version`/`rev` (and the URL for fetchurl), then recompute every fixed-output hash with the fakeHash two-step (`nix build`, paste each `got:` line).
 - For `buildRustPackage` do not use `cargoLock.lockFile = "${src}/…"`: `importCargoLock` reads at eval time.
