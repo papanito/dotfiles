@@ -36,6 +36,10 @@ let
 
   drydock = import ./pkgs/drydock.nix { inherit pkgs lib; };
 
+  ghgrab = import ./pkgs/ghgrab.nix { inherit pkgs lib; };
+
+  ai-jail = import ./pkgs/ai-jail.nix { inherit pkgs lib; };
+
   my-python-packages =
     ps: with ps; [
       pandas
@@ -159,7 +163,8 @@ in
     go-task # Task runner / simpler Make alternative written in Go
     gh # github cli
     drydock # Live TUI dashboard for a fleet of git repos — vendored, see let block
-    ghgrab # Simple, pretty terminal tool that lets you search and download files from GitHub without leaving your CLI
+    ghgrab # Browse/download files from GitHub, GitLab, Codeberg, Gitea, Forgejo — vendored, see let block
+    ai-jail # bubblewrap sandbox for AI coding agents — vendored, see let block
     glab # gitlab cli
     glab-tui # TUI for GitLab/GitHub — vendored, see let block
     git-interactive-rebase-tool
