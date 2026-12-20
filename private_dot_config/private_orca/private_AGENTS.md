@@ -30,8 +30,8 @@ Portable snapshot of Orca ADE (`orca-ide`) app settings, so the Settings pane co
 
 ## Model list
 
-- No setting hides models or providers. The picker is the union of each agent's catalog: opencode → the provider registry in `~/.config/opencode/opencode.json` (chezmoi-managed), omp → `~/.omp`, pi → `~/.config/pi`. Orca caches the result in `~/.config/orca/agent-model-catalog.json`.
-- Hide a provider at the opencode source with `"disabled_providers": ["<id>"]` (or `enabled_providers` as an allow-list) in `~/.config/opencode/opencode.json`, then `opencode2 reload`; running Orca agent sessions keep their cached list, so reopen the chat.
+- The picker is the union of each agent's catalog: opencode → the provider registry in `~/.config/opencode/opencode.json` (chezmoi-managed), omp → `~/.omp`, pi → `~/.config/pi`. Orca caches the result in `~/.config/orca/agent-model-catalog.json`.
+- Hide a provider at the opencode source with `"disabled_providers": ["<id>"]` (or `enabled_providers` as an allow-list) in `~/.config/opencode/opencode.json`; hide one model with `"disabled": true` under `providers.<id>.models.<model>`. Running Orca agent sessions keep their cached list, so reopen the chat.
 - Providers auto-load when opencode finds credentials in the environment. `CLOUDFLARE_ACCOUNT_ID` alone makes the unusable `cloudflare-ai-gateway` provider appear, so it is disabled explicitly.
 
 ## Verification
