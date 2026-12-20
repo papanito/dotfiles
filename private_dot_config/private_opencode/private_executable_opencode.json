@@ -10,6 +10,9 @@
     "baseURL": "https://ollama.com/v1"
    },
    "models": {
+    "deepseek-v4.1-flash:1017": {
+     "disabled": true
+    },
     "kimi-k3.1-pro": {
      "name": "Kimi K3.1 Pro (Ollama Cloud)",
      "limit": {
