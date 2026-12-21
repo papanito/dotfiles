@@ -272,10 +272,12 @@ in
     gnomeExtensions.top-bar-organizer
     gnomeExtensions.tray-icons-reloaded # Maintained successor of topiconsfix/topicons-plus, which were removed from nixpkgs GNOME extension set
     #gnomeExtensions.campeek # Removed from nixpkgs extension set: upstream only supports GNOME 48, nixpkgs ships GNOME 49/50/51 (was CamPeek@gamalsherif1.github.io)
+    # Failing on current shell (pointerWatcher.js import error), stays disabled — keep for nixpkgs updates, do not add to enabled-extensions
     gnomeExtensions.paperwm
     gnomeExtensions.status-area-horizontal-spacing # Reduce the horizontal spacing between icons in the top-right status area
     gnomeExtensions.veil
     gnomeExtensions.just-perfection # Tweak Tool to Customize GNOME Shell, Change the Behavior and Disable UI Elements
+    # Failing on current shell (boxLayout.set_vertical TypeError), stays disabled — keep for nixpkgs updates, do not add to enabled-extensions
     gnomeExtensions.display-configuration-switcher # Quickly change the display configuration from the system menu.
     lockpicker # GNOME front-end for hashcat password recovery — vendored, see let block
     lanner # GTK4/libadwaita token usage and cost dashboard for AI coding agents — vendored, see let block
