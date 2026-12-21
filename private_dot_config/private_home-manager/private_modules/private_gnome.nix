@@ -179,6 +179,47 @@ in
       "org/gnome/shell" = {
         disable-extension-version-validation = true;
         disable-user-extensions = false;
+        enabled-extensions = [
+          # Failing on current shell (pointerWatcher.js import error), accepted as failing — kept enabled per user decision
+          "paperwm@paperwm.github.com"
+          # Failing on current shell (boxLayout.set_vertical TypeError), accepted as failing — kept enabled per user decision
+          "display-configuration-switcher@knokelmaat.gitlab.com"
+          "auto-move-windows@gnome-shell-extensions.gcampax.github.com"
+          "user-theme@gnome-shell-extensions.gcampax.github.com"
+          "sound-output-device-chooser@kgshank.net"
+          "cloudflare-warp-toggle@khaled.is-a.dev"
+          "task-widget@juozasmiskinis.gitlab.io"
+          "GoogleEarthWallpaper@neffo.github.com"
+          "randomwallpaper@iflow.space"
+          "material-shell@papyelgringo"
+          "gTile@vibou"
+          "tailscale@joaophi.github.com"
+          "TopIcons@phocean.net"
+          "status-icons@gnome-shell-extensions.gcampax.github.com"
+          "sermon@rovellipaolo-gmail.com"
+          "light-style@gnome-shell-extensions.gcampax.github.com"
+          "espresso@coadmunkee.github.com"
+          "KeepAwake@jepfa.de"
+          "power-profile-switcher@eliapasquali.github.io"
+          "openweather-extension@penguin-teal.github.io"
+          "window-state-manager@kishorv06.github.io"
+          "lilypad@shendrew.github.io"
+          "top-bar-organizer@julian.gse.jsts.xyz"
+          "systemMonitor@gnome-shell-extensions.gcampax.github.com"
+          "GPaste@gnome-shell-extensions.gnome.org"
+          "tilingshell@ferrarodomenico.com"
+          "another-window-session-manager@gmail.com"
+          "codeburn@papanito.gitlab.com"
+          "CamPeek@gamalsherif1.github.io"
+          "appindicatorsupport@rgcjonas.gmail.com"
+          "topiconsfix@aleskva@devnullmail.com"
+          "snowfall@mavox-id.github.io"
+          "azwallpaper@azwallpaper.gitlab.com"
+          "Vitals@CoreCoding.com"
+          "system-monitor-panel@naimur"
+          "system-monitor@paradoxxx.zero.gmail.com"
+          "gsconnect@andyholmes.github.io"
+        ];
       };
       "org/gnome/system/location" = {
         enabled = true;
