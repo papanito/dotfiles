@@ -30,7 +30,7 @@ Standalone Home Manager configuration for user `papanito`, managed as a Nix flak
 - `nixpkgs.config` in `flake.nix` is ignored by home-manager's internal nixpkgs re-import; set it in `home.nix` as the `nixpkgs.config` module option.
 - `problems.handlers.<pkg>.broken = "warn"` only permits evaluation; it cannot fix a failing build.
 - `buildEnv` collisions in `home.packages` are resolved with `lib.lowPrio` on the losing package.
-- GNOME extension attrs come from the nixpkgs scrape filtered by the packaged shell versions (49/50/51). Keep only extensions with current shell support and no blocking work in the shell process. Hue control is `openhue-cli` + `hue-menu` (rofi) in `hue.nix`; no in-shell Hue extension.
+- GNOME extension attrs come from the nixpkgs scrape filtered by the packaged shell versions (49/50/51). Keep only extensions with current shell support and no blocking work in the shell process. An extension that fails at runtime stays in `home.packages` (so nixpkgs updates keep flowing) but must never be added to `enabled-extensions`; `enabled-extensions` is manual dconf, not set in the home-manager config. Hue control is `openhue-cli` + `hue-menu` (rofi) in `hue.nix`; no in-shell Hue extension.
 - Debug attrs with `nix eval --impure --expr 'builtins.getFlake "/home/papanito/.config/home-manager" …'`.
 - `private_modules/nix-gc.nix` runs the weekly `nix-user-gc` timer: keep the newest four `~/.local/state/nix/profiles/profile` generations, then `nix-collect-garbage`. Manual run: `systemctl --user start nix-user-gc.service`.
 - Vendored packages live in `private_pkgs/`; see its AGENTS.md.
