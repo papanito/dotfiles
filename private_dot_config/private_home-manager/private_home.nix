@@ -124,6 +124,11 @@ in
     ## AI
     # AI coding agents from llm-agents.nix live in modules/llm-agents.nix
     ollama
+    fabric-ai # Fabric: reusable AI prompt patterns for scripts, logs and commands
+    (llm.withPlugins {
+      llm-openrouter = true;
+      llm-ollama = true;
+    }) # simonw/llm CLI with OpenRouter and local Ollama providers
     llmfit
     codeburn # token/cost dashboard for AI coding sessions — vendored, see let block
     tokscale # CLI/TUI token usage and cost tracker for AI coding agents — vendored, see let block
