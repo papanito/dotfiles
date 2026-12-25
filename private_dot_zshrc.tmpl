@@ -246,6 +246,8 @@ zinit load zplugin/zsh-exa
 # Override the plugin defaults after it loads: a bare --color-scale swallows
 # the first positional argument (e.g. `ls cmd`).
 export exa_params=('--git' '--classify' '--group-directories-first' '--time-style=long-iso' '--group' '--color-scale=all')
+# zsh-exa defines llm as an exa alias; free the name for the llm CLI.
+unalias llm 2>/dev/null
 eval "$(tirith init --shell zsh)"
 eval "$(omp completions zsh)"
 {{- end }}
