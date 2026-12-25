@@ -116,6 +116,7 @@
           ./modules/opencode.nix
           ./modules/nix-gc.nix
           ./modules/voxtype.nix
+          ./modules/skill-scanners.nix
           inputs.sops-nix.homeManagerModules.sops # Added this line
         ];
         extraSpecialArgs = {

@@ -26,6 +26,7 @@ Standalone Home Manager configuration for user `papanito`, managed as a Nix flak
 - `llm-agents` (github:numtide/llm-agents.nix) is wired through its `overlays.shared-nixpkgs` overlay, so packages live at `pkgs.llm-agents.<name>`. AI entries live in `private_modules/llm-agents.nix`; bump with `nix flake lock --update-input llm-agents`. If an llm-agents build breaks, give that input its own unstable `nixpkgs` instead of unpinning the global one.
 - `keyguard-latest` (vendored in `private_pkgs/keyguard.nix`) is not the nixpkgs package; bump `version`, release `tag`, and `sha256` together.
 - New modules: create `private_modules/<name>.nix`, add to the `modules` list.
+- PyPI tools missing from nixpkgs are `uvxTool` wrappers (`private_modules/skill-scanners.nix` — `uvx --python 3.13 --from <pkg> <bin>`, first run resolves from PyPI into the uv cache). Extend that module with new entries; falls back to vendoring only when a wrapper is not viable. zinit is the last resort, never the default.
 - The `private_` prefix on directories is mandatory for chezmoi.
 - `nixpkgs.config` in `flake.nix` is ignored by home-manager's internal nixpkgs re-import; set it in `home.nix` as the `nixpkgs.config` module option.
 - `problems.handlers.<pkg>.broken = "warn"` only permits evaluation; it cannot fix a failing build.
