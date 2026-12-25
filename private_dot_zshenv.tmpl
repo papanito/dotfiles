@@ -137,6 +137,16 @@ export BW_SESSION=$(secret-tool lookup token BW_SESSION)
 export BWS_ACCESS_TOKEN=$(secret-tool lookup token BWS_ACCESS_TOKEN)
 export OPENROUTER_API_KEY=$(secret-tool lookup token OPENROUTER_API_KEY)
 export OPENROUTER_KEY="$OPENROUTER_API_KEY" # llm-openrouter reads OPENROUTER_KEY
+# skill-scanner (Cisco): LLM via OpenRouter
+export SKILL_SCANNER_LLM_PROVIDER="openai-compatible"
+export SKILL_SCANNER_LLM_API_KEY="$OPENROUTER_API_KEY"
+export SKILL_SCANNER_LLM_BASE_URL="https://openrouter.ai/api/v1"
+export SKILL_SCANNER_LLM_MODEL="z-ai/glm-5.3:free"
+# skillspector (NVIDIA): LLM via OpenRouter
+export SKILLSPECTOR_PROVIDER="openai_compatible"
+export SKILLSPECTOR_COMPAT_API_KEY="$OPENROUTER_API_KEY"
+export SKILLSPECTOR_COMPAT_BASE_URL="https://openrouter.ai/api/v1"
+export SKILLSPECTOR_MODEL="z-ai/glm-5.3:free"
 #export GEMINI_API_KEY=$(secret-tool lookup token GEMINI_API_KEY)
 export OMNIROUTE_API_KEY=$(secret-tool lookup token OMNIROUTE_API_KEY)
 #export ALIBABA_TOKEN_PLAN_API_KEY=$(secret-tool lookup token DASHSCOPE_API_KEY)
