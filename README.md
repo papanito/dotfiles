@@ -59,6 +59,8 @@ My environment uses the following basic tools:
 |[OpenCode][opencode]|Terminal AI coding agent (OpenCode 2 CLI) with pluggable model providers and MCP servers.|
 |[Orca][orca]|Orca ADE — desktop app (`orca-ide`) plus an `orca` CLI for running coding agents in parallel worktrees.|
 |[acman][acman]|Git-backed agent configuration manager: one catalog repo, content picked by tag or profile and symlinked into each agent's config directory.|
+|[Fabric AI][fabric]|Reusable AI prompt patterns for scripts, logs and commands from the terminal.|
+|[LLM][llm]|CLI for large language models with OpenRouter and local Ollama provider plugins.|
 
 ### 🔧 Core Tools & CLI Utilities
 
@@ -106,11 +108,19 @@ I manage background processes via **systemd user services**, which run in the us
 * **[watchman](./private_dot_config/private_home-manager/private_modules/watchman.nix)**: Starts [watchman] socket
 * **[pueue](./private_dot_config/private_home-manager/private_modules/pueue.nix)**: Starts [pueue] daemon
 
+## AI Policy
+
+This project uses substantial AI assistance. Most commits disclose this with a
+`Co-Authored-By` trailer. This project does not hide that fact. This project
+does not treat AI assistance as a lesser way to write software.
+
 [zellij]: https://zellij.dev/
 [tuios]: https://github.com/Gaurav-Gosain/tuios
 [opencode]: https://opencode.ai/
 [orca]: https://orca.dev/
 [acman]: https://gitlab.com/wyssmann/acman
+[fabric]: https://github.com/danielmiessler/fabric
+[llm]: https://github.com/simonw/llm
 [LazyVim]: https://www.lazyvim.org/
 [Neovim]: https://neovim.io/
 [home-manager]: https://nix-community.github.io/home-manager/
@@ -127,7 +137,7 @@ I manage background processes via **systemd user services**, which run in the us
 [ripgrep]: https://github.com/BurntSushi/ripgrep
 [eza]: https://eza.rocks/
 [bat]: https://github.com/sharkdp/bat
-[home.nix]: ./private_dot_config/private_home-manager/home.nix
+[home.nix]: ./private_dot_config/private_home-manager/private_home.nix
 [Aliases & Functions]: ./private_dot_config/private_dotfiles/
 [nixos-configuration]: https://gitlab.com/papanito/nixos-configuration
 [paperless-server-config]: https://gitlab.com/papanito/nixos-configuration/-/blob/main/hosts/lenovo/paperless-ngx.nix
