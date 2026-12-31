@@ -1,7 +1,6 @@
 {{- $gituser := promptStringOnce . "gituser" "Git Username" -}}
 {{- $githubuser := promptStringOnce . "githubuser" "GitHub Username" -}}
 {{- $email := promptStringOnce . "email" "E-Mail" -}}
-{{- $passphrase := promptStringOnce . "passphrase" "Passphrase for encryption" -}}
 {{- $isDeveloperMachine := promptBoolOnce . "isDeveloperMachine" "Is this a developer machine" }}
 {{- $hasGUI := promptBoolOnce . "hasGUI" "Does this machine have a GUI" }}
 {{- $signkey := promptStringOnce . "signkey" "Signkey to sign git commits" -}}
@@ -9,39 +8,31 @@
 {{- if hasKey .chezmoi.osRelease "id" -}}
 {{-   $osid = printf "%s-%s" .chezmoi.os .chezmoi.osRelease.id -}}
 {{- end -}}
-encryption = "gpg"
+encryption = "age"
 [data]
     gituser = {{ $gituser | quote }}
     githubuser = {{ $githubuser | quote }}
     email = {{ $email | quote }}
     osid = {{ $osid | quote }}
-    passphrase = {{ $passphrase | quote }}
     gitsignkey = {{ $signkey | quote }}
     hasGUI = {{ $hasGUI }}
     isDeveloperMachine = {{ $isDeveloperMachine }}
-[gpg]
-    symmetric = true
+[age]
+    identity = "{{ .chezmoi.homeDir }}/.config/chezmoi/age.key"
+    recipient = "age1pq1qp9f86ggy8tfq425jl95u7wv6ggku8unt4vlf3jrptpeg5jkzvzswta6ehn2zevpenqptg3we2rxplgkstq2w2zfv2kdggsdvmv86gx8nsn0dtpfdfs3zyrvh4rqymxf0f6ts864y7z9d4za5q9n865cf8m4cnuhk2d35pch742c43efj2sg39cdhqnerdpf04fsjd5jweqss9ycl9cs94tqv4trl36439s9jk7thvked7rmkfq5yhch90rdfj4t29vur645a0cppte5kcmzqht7uglgtfpnq4jqp3u6walmqz8yc7qt73c62vpf2jfrdzy9qhxxqcc2jfr7w93snjm22ncrsv25exnntj5tgtmr7s4ne5yhk0ewvt9g8uvu09yyv8pu0efk3xa6xykkf0r2lzktsepytlk7yxrcxclutn9f4xcxl2jezcgugaclefjsm6pjhxdjrrvse9hekqpavzalf49ksmz622xscx6hk9smgqnxuu43hqkz45q4t85vdfcxvhzrpgsc5g2yjf5fz2x5qj872xnj58ycmqtsg6mu9kthsfn9kvdmgxnavey220knkvlsxvenf9699ajjwdv4nqfr3zv4tgumqwm7jum2x7s5sl8ryn6jvhh066nh7sj8q6qevsjeptgnxcy37uqekj3kge6qd6wevuhpnqcd4zjnw6vrycky083k3qmsx29pmzj805gk58r5yyskz7hjsmk6c3kq8sgl5rjevwgn203vgymgpdrxwdqyaf798upt4kqm2ym3pze25g6ntdszyujusyx7skc0z20f3epua0nfm3n5qc0h2uvv7uz23qxw7qct095rccyjgzg3jysr2j9e33kyfugkn5wecds4spy7lxcd6l6vuem5z64wyxpxw294ykjz6napq3w2p8qmgqx4rwcvt53j4ac204j9s9wpc0p44wdtt4cxtnzxv5tvkv9q0p78k63wlkt0ps9qjelj0u6ydtcqdzmv9ztzj0pzlxk3e2frs0g832cttqmzd03g23ljquxgx7fuygdqj7550pmusu5v0z5hgz2eg6ya3gw2clz32zjkyzmmyyccrsxhx64dckvgv78ucl09tyv5sasew7fst2wx0llt88tzx2u63d78fgyr4p4hqx9nxxkw3jjxvk4x3zwd8dkfmy2sh6qhn8hvzcwssc54hd7q8gqs8kulryn8u5gpqjfsu3de6d4mnl3fqypsvfyqrxn322vxfglh2fhyrsrq5kq6ze26yh3xtu9ncawvc5nuk9pqtefs0sy8jf5u42znrr33kzrnzjsjlfagnmhmcvsug29y5c7zaqmc7krhj26ep7ahst8hwg2jjjqcv8jnkf6xqqdfyj9xuknev7qaqmacevce8p40y84hppm78p5fwayhwghg2cjgqraylr9899t854nggxp4xe5nz4u3kvclef9vtsfxuxlp8zfywau46q94tnzhwstuxzzfyuwev9kjsd0lps4w55j6ueyjr6w8xqqmy99r7pkwjntf3lpsdjp5sl3jzaf26qr60ptffkwk85jtw50fvsqxc244d7ztj4cuetc44dqs7sm9wv2fg6mznnqx8vm3ejzq8s5v23f0l5ykrgtsr6ak4xq789kjjwnrzcjne0vnyz9kstpd2vcrp2gs39ugg2ptyjackk0e7asmldqdrvqv6928nlajwrggq0gtn66k87pxd59yggcevpc3x69fqxz24pr2cs3q5uwuntpngxcplv53fp44tq0g3aslyf5v5vesp62tm6v4t028efnpc4ufdq6fe9rv3d2vpmuy4eqgq7thpnz25ytrm2rdycnpwluzw98tfnss554mr0hz4jw6ux95z9helx5yskgxllh78rczu97n450kesv7fl5sff9qu7u0nnupkesphqrsmrr3y5np487t"
 {{- if eq .chezmoi.hostname "clawfinger" }}
-    args = ["--batch", "--passphrase", {{ $passphrase | quote }}, "--no-symkey-cache" ]
 [diff]
     command = "diff"
     args = ["-y", "--color"]
     exlude = ["scripts"]
 {{- else}}
-    args = ["--batch", "--passphrase", {{ $passphrase | quote }}, "--no-symkey-cache" ]
 [diff]
     exlude = ["scripts"]
 {{- end }}
 
-[hooks.apply]
-    [[hooks.apply.post]]
-        command = "sh"
-        args = [
-            "-c",
-            "unset LD_LIBRARY_PATH && exec home-manager switch --flake {{ .chezmoi.homeDir }}/.config/home-manager"
-        ]
-    [[hooks.apply.post]]
-        command = "source"
-        args = [
-            "{{ .chezmoi.homeDir }}/.zshenv"
-        ]
+[hooks.apply.post]
+    command = "sh"
+    args = [
+        "-c",
+        "unset LD_LIBRARY_PATH && exec home-manager switch --flake {{ .chezmoi.homeDir }}/.config/home-manager"
+    ]

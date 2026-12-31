@@ -82,6 +82,11 @@ Update parent docs when parent-level structure, ownership, workflow, or child in
 - `nix develop` opens zsh, not bash: a `nix()` wrapper in `private_dot_zshrc.tmpl` appends `-c zsh` to bare `nix develop` calls; explicit `-c`/`--command` calls pass through.
 - `~/.config/opencode/AGENTS.md` is acman-managed (the `agents-md` catalog rule appends the CodeGraph block), not chezmoi. Never add it to chezmoi source.
 - Agent skills are always acman-managed, never chezmoi: no `skills/` trees (OpenCode, Claude Code, Antigravity, …) or their `agents/`/`commands/` siblings in chezmoi source.
+- Chezmoi encryption is age; the private key at `~/.config/chezmoi/age.key` is stored in Bitwarden item `chezmoi age key`. Restore it before `chezmoi init`:
+  ```bash
+  bw get notes "chezmoi age key" > ~/.config/chezmoi/age.key && chmod 600 ~/.config/chezmoi/age.key
+  ```
+- Pre-age backup: `~/backups/chezmoi-pre-age-2027-01-01.tar.gz.gpg`; passphrase in Bitwarden item `chezmoi pre-age backup`.
 - Comments and docs state rules only. Rationale, history, and "why" go in the commit message.
 - Every instruction ends with a commit of all resulting repo changes; work is not done while changes stay uncommitted.
 
