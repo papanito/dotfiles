@@ -14,12 +14,25 @@ Optionally should also install [home-manager].
 > I use **home-manager** to declaratively manage user-specific packages and environment logic.
 > This is an optional part of the setup; the core dotfiles can function independently, especially as I still have machines without nix.
 
+### Encryption (age)
+
+Encrypted files use [age] with a post-quantum hybrid recipient configured in
+`.chezmoi.toml.tmpl`. The private key lives at `~/.config/chezmoi/age.key` and is
+stored in Bitwarden as the secure note `chezmoi age key`.
+
+Restore the key on a new machine before initialising chezmoi:
+
+```bash
+bw get notes "chezmoi age key" > ~/.config/chezmoi/age.key
+chmod 600 ~/.config/chezmoi/age.key
+```
+
 ### Initialize chezmoi
 
 This clones the repo into ~/.local/share/chezmoi
 
 ```bash
-chezmoi init https://github.com/papanito/dotfiles.git
+chezmoi init https://gitlab.com/papanito/dotfiles.git
 ```
 
 ### Configure [home-manager]
@@ -128,6 +141,7 @@ does not treat AI assistance as a lesser way to write software.
 [bitwarden]: https://bitwarden.com/
 [bws]: https://bitwarden.com/products/secrets-manager/
 [watchman]: https://facebook.github.io/watchman/
+[age]: https://age-encryption.org/
 [chezmoi]: https://github.com/twpayne/chezmoi/
 [oh-my-posh]: https://github.com/JanDeDobbeleer/oh-my-posh
 [zinit]: https://github.com/zdharma-continuum/zinit
